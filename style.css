@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@400&display=swap');
+
+:root {
+  --ink: #4A2FA0;
+  --text: #231B52;
+  --soft: #5D5788;
+  --grid: #E1E9F7;
+  --grid-strong: #C6D4EE;
+  --margin-red: #C9283E;
+  --cell: 12px;
+}
+
+.block-container { max-width: 1080px; padding-top: 3.5rem; }
+
+/* Trang vở ô ly: ô nhỏ 12px, dòng kẻ đậm mỗi 4 ô */
+.sheet {
+  padding: calc(var(--cell) * 4) clamp(20px, 5vw, 60px) calc(var(--cell) * 3);
+  border: 1px solid var(--grid-strong);
+  background-color: #FFF;
+  background-image:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+  color: var(--text);
+}
+.sheet .verdict {
+  margin: 0;
+  max-width: 24em;
+  font-family: 'Playwrite VN', 'Be Vietnam Pro', cursive;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 48px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.sheet .detail {
+  display: inline-block;
+  margin: 20px 0 0 -6px;
+  padding: 2px 6px;
+  background: #FFF;
+  font-size: 16px;
+  line-height: 24px;
+  max-width: 62ch;
+}
+
+/* Thanh chi tiêu: lề đỏ là ngân sách */
+.track { position: relative; height: 96px; margin-top: 24px; }
+.track .spent, .track .range { position: absolute; top: 48px; height: 24px; }
+.track .spent { left: 0; background: var(--ink); border-radius: 0 4px 4px 0; }
+.track .range {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2px, #FFF 2px 7px);
+  border: 1px solid var(--ink);
+  border-radius: 0 4px 4px 0;
+}
+.track .estimate { position: absolute; top: 42px; width: 4px; height: 36px; margin-left: -2px; background: var(--text); outline: 2px solid #FFF; }
+.track .limit { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--margin-red); outline: 2px solid #FFF; }
+.track .limit-label {
+  position: absolute; top: 0; right: calc(100% + 6px);
+  padding: 0 4px; background: #FFF; white-space: nowrap;
+  font-size: 14px; line-height: 24px; color: var(--margin-red); font-weight: 600;
+}
+.track .limit.near-start .limit-label { right: auto; left: calc(100% + 6px); }
+
+.key { display: flex; width: fit-content; flex-wrap: wrap; gap: 6px 28px; margin: 12px 0 0 -6px; padding: 4px 6px; background: #FFF; font-size: 14px; line-height: 22px; }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+.key i { width: 18px; height: 12px; background: var(--ink); }
+.key i.hatch { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, #FFF 2px 5px); border: 1px solid var(--ink); }
+.key i.tick { width: 4px; height: 18px; background: var(--text); }
+
+/* Tổng theo nhóm */
+.groups { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--text); }
+.stMarkdown .groups td, .groups td { border: 0; padding: 7px 0; vertical-align: middle; }
+.groups .name { width: 8.5em; }
+.groups .bar div { height: 14px; min-width: 2px; background: var(--ink); border-radius: 0 4px 4px 0; }
+.groups .bar .none { background: none; }
+.groups .sum { width: 8.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.groups .share { width: 3.5em; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .sheet .verdict { font-size: 21px; }
+  .groups .name { width: 6.5em; }
+  .groups .sum { width: 7em; }
+}
