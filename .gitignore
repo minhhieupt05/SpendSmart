@@ -2,3 +2,4 @@ __pycache__/
 .vscode/
 # Báo cáo 20 MB, tạo lại được bằng phần ProfileReport trong regression.py
 spending_report.html
+.venv/
